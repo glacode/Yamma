@@ -65,7 +65,10 @@ export class ProofDecompressor {
     //#endregion getCompressedInts
 
     //#region getDecompressedProof
-    private addDiagnosticForNotALabelForAssertion(provableStatement: ProvableStatement, labelIndex: number) {
+    private addDiagnosticForNotALabelForAssertion(
+        provableStatement: ProvableStatement,
+        labelIndex: number
+    ) {
         const labelToken: MmToken = provableStatement.compressedProofLabelsTokens[labelIndex];
         const message = `\
 Theorem ${provableStatement.Label} : '${labelToken.value}' is not the label of an assertion or optional hypothesis`;
@@ -75,7 +78,9 @@ Theorem ${provableStatement.Label} : '${labelToken.value}' is not the label of a
         this.failed = true;
     }
     private addDiagnosticForLabelOfAProvableStatementWithFailedVerification(
-        provableStatement: ProvableStatement, labelIndex: number) {
+        provableStatement: ProvableStatement,
+        labelIndex: number
+    ) {
         const labelToken: MmToken = provableStatement.compressedProofLabelsTokens[labelIndex];
         const message = `Theorem ${provableStatement.Label} : Provable statement ${labelToken.value} is in the ` +
             `theory, but its verification failed`;
@@ -87,8 +92,11 @@ Theorem ${provableStatement.Label} : '${labelToken.value}' is not the label of a
 
 
     // adds the labels of the mandatory hyps ad the beginning of the proof labels
-    getDecompressedProof(provableStatement: ProvableStatement,
-        compressedInts: number[], labelToStatementMap: Map<string, LabeledStatement>): Statement[] {
+    getDecompressedProof(
+        provableStatement: ProvableStatement,
+        compressedInts: number[],
+        labelToStatementMap: Map<string, LabeledStatement>
+    ): Statement[] {
         const frame = <Frame>provableStatement.frame;
         const fHypCount = frame.fHyps.length;
         const eHypCount = frame.eHyps.length;

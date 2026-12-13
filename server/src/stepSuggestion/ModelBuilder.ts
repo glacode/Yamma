@@ -147,13 +147,19 @@ export class ModelBuilder extends EventEmitter {
 		return parseNode;
 	}
 
-	addStepGiustificationStatistics(formulaClassifierId: string, formulaClusterId: string, currentStepLabel: string) {
+	addStepGiustificationStatistics(
+		formulaClassifierId: string,
+		formulaClusterId: string,
+		currentStepLabel: string
+	) {
 		this.stepSuggestionTripleMap.add(formulaClassifierId, formulaClusterId, currentStepLabel);
 	}
 	//#endregion addStepGiustificationStatistics
 
-	addAssertionStatementWithSubstitution(assertionStatementProofStep: AssertionStatement,
-		assertionStatementWithSubstitution: string[]) {
+	addAssertionStatementWithSubstitution(
+		assertionStatementProofStep: AssertionStatement,
+		assertionStatementWithSubstitution: string[]
+	) {
 		// const rpnSyntaxTree: string = this.buildRpnSyntaxTree(assertionStatementWithSubstitution,
 		// 	assertionStatementProofStep.outermostBlock!.grammar!);
 		const parseNode: ParseNode = this.parseNode(assertionStatementWithSubstitution);
@@ -169,8 +175,11 @@ export class ModelBuilder extends EventEmitter {
 	}
 	//#endregion addAssertionStatementWithSubstitution
 
-	private addSingleStepToTheModel(assertionStatementProofStep: AssertionStatement, stack: string[][],
-		verifier: Verifier) {
+	private addSingleStepToTheModel(
+		assertionStatementProofStep: AssertionStatement,
+		stack: string[][],
+		verifier: Verifier
+	) {
 		const frameProofStep: Frame = <Frame>assertionStatementProofStep.frame;
 		const popCount: number = frameProofStep.fHyps.length + frameProofStep.eHyps.length;
 		const fHypsStack: string[][] = verifier.fHypsStack(frameProofStep, stack);
