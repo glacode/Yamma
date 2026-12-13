@@ -1,3 +1,4 @@
+import { expect, test } from '@jest/globals';
 import { BlockStatement } from "../mm/BlockStatement";
 import { MmToken } from '../grammar/MmLexer';
 import { ProvableStatement } from "../mm/ProvableStatement";
@@ -37,7 +38,7 @@ test("Proof labels should be 'wi' 'ax-mp' , even with compressed string multilin
 test("getCompressedString for a1i should be ABADCABEF", () => {
     // const statementContent = ["|-", "(", "ps", "->", "ph", ")", "$=", "(",
     //     "wi", "ax-1", "ax-mp", ")", "ABADCABEF",];
-    // const compressedString: string = ProofCompressor.getCompressedString(statementContent);
+    // const compressedString: string = ProofDecompressor.getCompressedString(statementContent);
 
     const content: MmToken[] = splitToTokensDefault("|- ( ps -> ph ) $= ( wi ax-1 ax-mp ) ABADCABEF");
     const provableStatement: ProvableStatement = new ProvableStatement(
@@ -51,7 +52,7 @@ test("getCompressedString for a1i should be ABADCABEF", () => {
 test("Proof compressed string should be BCEABCGDFHHXDFEUIERA", () => {
     // const provableStatement: ProvableStatement = new ProvableStatement(
     //     "mp2", ["(", "wi", "ax-mp", ")", "BCEABCGDFHH", "XDFE", "UIERA"], new BlockStatement(null));
-    // const compressedString = ProofCompressor.getCompressedString(provableStatement.Content);
+    // const compressedString = ProofDecompressor.getCompressedString(provableStatement.Content);
     const content: MmToken[] = splitToTokensDefault("|- ch $= ( wi ax-mp ) BCEABCGDFHH XDFE UIERA");
     const provableStatement: ProvableStatement = new ProvableStatement(
         dummyToken("mp2"), content, new BlockStatement());

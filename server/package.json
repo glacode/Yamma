@@ -21,6 +21,7 @@
 		"testcov": "jest --coverage --collectCoverageFrom=\"src/**\""
 	},
 	"devDependencies": {
+		"@jest/globals": "^27.5.1",
 		"@types/jest": "^27.4.1",
 		"@types/nearley": "^2.11.2",
 		"jest": "^27.5.1",

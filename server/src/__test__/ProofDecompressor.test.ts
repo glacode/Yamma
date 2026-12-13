@@ -1,6 +1,7 @@
+import { expect, test } from '@jest/globals';
 import { BlockStatement } from "../mm/BlockStatement";
 import { Frame } from "../mm/Frame";
-import { ProofCompressor } from "../mmp/ProofCompressor";
+import { ProofDecompressor } from "../mmp/ProofDecompressor";
 import { Statement } from "../mm/Statements";
 import { AxiomStatement } from "../mm/AxiomStatement";
 import { ProvableStatement } from "../mm/ProvableStatement";
@@ -10,30 +11,30 @@ import { dummyToken, splitToTokensDefault } from '../mm/Utils';
 import { FHyp } from '../mm/FHyp';
 import { EHyp } from '../mm/EHyp';
 
-//#region tests for getDecompressedIntsFromString
+//#region tests for getCompressedIntsFromString
 test("C should return [3]", () => {
     expect(
-        ProofCompressor.getDecompressedIntsFromString("C")).toEqual([3]);
+        ProofDecompressor.getCompressedIntsFromString("C")).toEqual([3]);
 });
 test("UT should return [40]", () => {
     expect(
-        ProofCompressor.getDecompressedIntsFromString("UT")).toEqual([40]);
+        ProofDecompressor.getCompressedIntsFromString("UT")).toEqual([40]);
 });
 test("TTVBZUUA should return [ 20 , 20 , 42 , 0 , 121]", () => {
     expect(
-        ProofCompressor.getDecompressedIntsFromString("TTVBZUUA")).toEqual([20, 20, 42, 0, 121]);
+        ProofDecompressor.getCompressedIntsFromString("TTVBZUUA")).toEqual([20, 20, 42, 0, 121]);
 });
-test("test mp2 decompressed ints", () => {
+test("test mp2 compressed ints", () => {
     expect(
-        ProofCompressor.getDecompressedIntsFromString("BCEABCGDFHH")).toEqual(
+        ProofDecompressor.getCompressedIntsFromString("BCEABCGDFHH")).toEqual(
             [2, 3, 5, 1, 2, 3, 7, 4, 6, 8, 8]);
 });
-test("decompressed ints for ABCZABDZBADZEDEZLODZOLDE", () => {
-    const result = ProofCompressor.getDecompressedIntsFromString("ABCZABDZBADZEDEZLODZOLDE");
+test("compressed ints for ABCZABDZBADZEDEZLODZOLDE", () => {
+    const result = ProofDecompressor.getCompressedIntsFromString("ABCZABDZBADZEDEZLODZOLDE");
     expect(result).toEqual(
         [1, 2, 3, 0, 1, 2, 4, 0, 2, 1, 4, 0, 5, 4, 5, 0, 12, 15, 4, 0, 15, 12, 4, 5]);
 });
-//#endregion tests for getDecompressedIntsFromString
+//#endregion tests for getCompressedIntsFromString
 
 //#region  tests for getDecompressedProoflength
 interface IStatementsForMp2Testing {
@@ -145,9 +146,9 @@ test("mocking to test mp2 in set.mm", () => {
     const provableStatement: ProvableStatement = testStatements.mp2;
     const labelToStatementMap = testMp2LabelToStatementMap(testStatements);
     const expectedDecompressedProof = testMp2ExpectedDecompressedProof(testStatements);
-    const proofCompressor: ProofCompressor = new ProofCompressor([]);
+    const proofDecompressor: ProofDecompressor = new ProofDecompressor([]);
     const decompressedProof: Statement[] =
-        proofCompressor.getDecompressedProof(provableStatement,
+        proofDecompressor.getDecompressedProof(provableStatement,
             [2, 3, 5, 1, 2, 3, 7, 4, 6, 8, 8], labelToStatementMap);
     expect(
         decompressedProof).toEqual(expectedDecompressedProof);

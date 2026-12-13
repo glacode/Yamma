@@ -2,7 +2,7 @@ import { Diagnostic, DiagnosticSeverity, Range } from 'vscode-languageserver';
 import { BlockStatement } from './BlockStatement';
 import { Frame } from "./Frame";
 import { MmDiagnostic, MmParserErrorCode } from './MmParser';
-import { ProofCompressor } from "../mmp/ProofCompressor";
+import { ProofDecompressor } from "../mmp/ProofDecompressor";
 import { Statement, ZIStatement, ZRStatement } from "./Statements";
 import { ProvableStatement } from "./ProvableStatement";
 import { LabeledStatement } from "./LabeledStatement";
@@ -22,8 +22,12 @@ export class Verifier {
         this.verificationFailed = false;
     }
 
-    private addDiagnosticError(message: string, assertionStatement: AssertionStatement,
-        code: MmParserErrorCode, range?: Range) {
+    private addDiagnosticError(
+        message: string,
+        assertionStatement: AssertionStatement,
+        code: MmParserErrorCode,
+        range?: Range
+    ) {
         if (!this.verificationFailed) {
             // we want to return only the first Diagnostic error, for each verification
             const completeMessage = `Theorem ${assertionStatement.Label} : ${message}`;
@@ -115,11 +119,16 @@ export class Verifier {
         });
         return vars;
     }
-    checkDisjointViolation1(provableStatement: AssertionStatement,
+    checkDisjointViolation1(
+        provableStatement: AssertionStatement,
         frameProofStep: Frame,
         // substitution: Map<string, string[]>,
         // disjvar: DisjVarUStatement) {
-        disjVar1: string, disjVar2: string, substitution1: string[], substitution2: string[]) {
+        disjVar1: string,
+        disjVar2: string,
+        substitution1: string[],
+        substitution2: string[]
+    ) {
         // const xVars: Set<string> = Verifier.varsInMandatoryDHyp(<string[]>substitution.get(disjvar.var1), frameProofStep.fHyps);
         // const yVars: Set<string> = Verifier.varsInMandatoryDHyp(<string[]>substitution.get(disjvar.var2), frameProofStep.fHyps);
         const parentBlock: BlockStatement = <BlockStatement>provableStatement.ParentBlock;
@@ -365,9 +374,9 @@ export class Verifier {
         }
     }
     decompressExistingProofString(provableStatement: ProvableStatement, labelToStatementMap: Map<string, LabeledStatement>): Statement[] | undefined {
-        const proofCompressor: ProofCompressor = new ProofCompressor(this.diagnostics);
-        const proof: Statement[] | undefined = proofCompressor.DecompressProof(provableStatement, labelToStatementMap);
-        if (proofCompressor.failed) {
+        const proofDecompressor: ProofDecompressor = new ProofDecompressor(this.diagnostics);
+        const proof: Statement[] | undefined = proofDecompressor.DecompressProof(provableStatement, labelToStatementMap);
+        if (proofDecompressor.failed) {
             const message = `The proof of ${provableStatement.Label} , cannot be uncompressed`;
             const code = MmParserErrorCode.assertionProvenDoesntMatch;
             this.addDiagnosticError(message, provableStatement, code);

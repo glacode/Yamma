@@ -16,7 +16,7 @@ import { MmpProof } from './MmpProof';
 import { MmpProofStep } from './MmpProofStep';
 import { ProofStepFirstTokenInfo } from './MmpStatements';
 import { MmpTheoremLabel } from './MmpTheoremLabel';
-import { ProofCompressor } from './ProofCompressor';
+import { ProofDecompressor } from './ProofDecompressor';
 import { WorkingVars } from './WorkingVars';
 
 export class MmToMmpConverter {
@@ -26,8 +26,11 @@ export class MmToMmpConverter {
 	private verifier: Verifier = new Verifier([]);
 	private formulaStringToMmpProofStepMap: Map<string, MmpProofStep> = new Map<string, MmpProofStep>();
 
-	constructor(private theoremLabel: string, private outermostBlock: BlockStatement,
-		private labelToStatementMap: Map<string, LabeledStatement>) {
+	constructor(
+		private theoremLabel: string,
+		private outermostBlock: BlockStatement,
+		private labelToStatementMap: Map<string, LabeledStatement>
+	) {
 		//TODO you may use a parameter, instead of the hardcoded '1' below
 		this.mmpProof = new MmpProof(this.outermostBlock, new WorkingVars(new Map<string, string>()), 1);
 	}
@@ -135,8 +138,11 @@ export class MmToMmpConverter {
 			stepRefs += ',' + eHypMmpSteps[i].stepRef;
 		return stepRefs;
 	}
-	buildFirstToken(stepRef: string, eHypMmpSteps: MmpProofStep[],
-		stepLabel: string): MmToken {
+	buildFirstToken(
+		stepRef: string,
+		eHypMmpSteps: MmpProofStep[],
+		stepLabel: string
+	): MmToken {
 		const stepRefs: string = this.getStepRefs(eHypMmpSteps);
 		// const firstTokenValue = stepRef + '::';
 		const firstTokenValue = `${stepRef}:${stepRefs}:${stepLabel}`;
@@ -152,9 +158,11 @@ export class MmToMmpConverter {
 		});
 		return eHypRefs;
 	}
-	buildFirstTokenInfo(assertionStatementProofStep: AssertionStatement,
+	buildFirstTokenInfo(
+		assertionStatementProofStep: AssertionStatement,
 		eHypMmpSteps: MmpProofStep[],
-		isLastStatementInMmProof: boolean): ProofStepFirstTokenInfo {
+		isLastStatementInMmProof: boolean
+	): ProofStepFirstTokenInfo {
 		const isEHyp = false;
 		const stepRef: string = this.getStepRef(isLastStatementInMmProof);
 		const stepRefToken: MmToken = new MmToken(stepRef, 0, 0);
@@ -168,9 +176,12 @@ export class MmToMmpConverter {
 	}
 	//#endregion buildFirstTokenInfo
 
-	buildMmpProofStep(assertionStatementProofStep: AssertionStatement,
-		assertionStatementWithSubstitution: string[], substitution: Map<string, string[]>,
-		isLastStatementInMmProof: boolean): MmpProofStep {
+	buildMmpProofStep(
+		assertionStatementProofStep: AssertionStatement,
+		assertionStatementWithSubstitution: string[],
+		substitution: Map<string, string[]>,
+		isLastStatementInMmProof: boolean
+	): MmpProofStep {
 		const eHypMmpSteps: MmpProofStep[] = this.getEHypMmpSteps(
 			assertionStatementProofStep, substitution);
 		const firstTokenInfo: ProofStepFirstTokenInfo = this.buildFirstTokenInfo(
@@ -182,9 +193,12 @@ export class MmToMmpConverter {
 		return mmpProofStep;
 	}
 	//#endregion buildMmpProofStep
-	private addAssertionStatementWithSubstitution(assertionStatementProofStep: AssertionStatement,
-		assertionStatementWithSubstitution: string[], substitution: Map<string, string[]>,
-		isLastStatementInMmProof: boolean) {
+	private addAssertionStatementWithSubstitution(
+		assertionStatementProofStep: AssertionStatement,
+		assertionStatementWithSubstitution: string[],
+		substitution: Map<string, string[]>,
+		isLastStatementInMmProof: boolean
+	) {
 		const mmpProofStep: MmpProofStep = this.buildMmpProofStep(assertionStatementProofStep,
 			assertionStatementWithSubstitution, substitution, isLastStatementInMmProof);
 		this.mmpProof.addMmpStep(mmpProofStep);
@@ -192,8 +206,10 @@ export class MmToMmpConverter {
 			, mmpProofStep);
 	}
 	//#endregion addAssertionStatementWithSubstitution
-	private addSingleStepToMmpProof(assertionStatementProofStep: AssertionStatement,
-		isLastStatementInMmProof: boolean) {
+	private addSingleStepToMmpProof(
+		assertionStatementProofStep: AssertionStatement,
+		isLastStatementInMmProof: boolean
+	) {
 		const frameProofStep: Frame = <Frame>assertionStatementProofStep.frame;
 		const popCount: number = frameProofStep.fHyps.length + frameProofStep.eHyps.length;
 		const fHypsStack: string[][] = this.verifier.fHypsStack(frameProofStep, this.stack);
@@ -211,8 +227,10 @@ export class MmToMmpConverter {
 	}
 	//#endregion addSingleStepToMmpProof
 
-	private addMmpStatementsFromMmStatementsInTheProof(provableStatement: ProvableStatement,
-		mmProof: Statement[]) {
+	private addMmpStatementsFromMmStatementsInTheProof(
+		provableStatement: ProvableStatement,
+		mmProof: Statement[]
+	) {
 		this.addEHypMmpProofSteps(provableStatement);
 		mmProof.forEach((statement: Statement, i: number) => {
 			if (statement instanceof FHyp) {
@@ -231,8 +249,8 @@ export class MmToMmpConverter {
 		});
 	}
 	getMmStatementsFromCompressedProof(provableStatement: ProvableStatement): Statement[] {
-		const proofCompressor: ProofCompressor = new ProofCompressor([]);
-		const mmStatements: Statement[] = proofCompressor.DecompressProof(provableStatement,
+		const proofDecompressor: ProofDecompressor = new ProofDecompressor([]);
+		const mmStatements: Statement[] = proofDecompressor.DecompressProof(provableStatement,
 			this.labelToStatementMap);
 		return mmStatements;
 	}
