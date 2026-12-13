@@ -16,7 +16,7 @@ import { MmpProof } from './MmpProof';
 import { MmpProofStep } from './MmpProofStep';
 import { ProofStepFirstTokenInfo } from './MmpStatements';
 import { MmpTheoremLabel } from './MmpTheoremLabel';
-import { ProofCompressor } from './ProofCompressor';
+import { ProofDecompressor } from './ProofDecompressor';
 import { WorkingVars } from './WorkingVars';
 
 export class MmToMmpConverter {
@@ -231,8 +231,8 @@ export class MmToMmpConverter {
 		});
 	}
 	getMmStatementsFromCompressedProof(provableStatement: ProvableStatement): Statement[] {
-		const proofCompressor: ProofCompressor = new ProofCompressor([]);
-		const mmStatements: Statement[] = proofCompressor.DecompressProof(provableStatement,
+		const proofDecompressor: ProofDecompressor = new ProofDecompressor([]);
+		const mmStatements: Statement[] = proofDecompressor.DecompressProof(provableStatement,
 			this.labelToStatementMap);
 		return mmStatements;
 	}

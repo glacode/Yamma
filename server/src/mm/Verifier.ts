@@ -2,7 +2,7 @@ import { Diagnostic, DiagnosticSeverity, Range } from 'vscode-languageserver';
 import { BlockStatement } from './BlockStatement';
 import { Frame } from "./Frame";
 import { MmDiagnostic, MmParserErrorCode } from './MmParser';
-import { ProofCompressor } from "../mmp/ProofCompressor";
+import { ProofDecompressor } from "../mmp/ProofDecompressor";
 import { Statement, ZIStatement, ZRStatement } from "./Statements";
 import { ProvableStatement } from "./ProvableStatement";
 import { LabeledStatement } from "./LabeledStatement";
@@ -365,9 +365,9 @@ export class Verifier {
         }
     }
     decompressExistingProofString(provableStatement: ProvableStatement, labelToStatementMap: Map<string, LabeledStatement>): Statement[] | undefined {
-        const proofCompressor: ProofCompressor = new ProofCompressor(this.diagnostics);
-        const proof: Statement[] | undefined = proofCompressor.DecompressProof(provableStatement, labelToStatementMap);
-        if (proofCompressor.failed) {
+        const proofDecompressor: ProofDecompressor = new ProofDecompressor(this.diagnostics);
+        const proof: Statement[] | undefined = proofDecompressor.DecompressProof(provableStatement, labelToStatementMap);
+        if (proofDecompressor.failed) {
             const message = `The proof of ${provableStatement.Label} , cannot be uncompressed`;
             const code = MmParserErrorCode.assertionProvenDoesntMatch;
             this.addDiagnosticError(message, provableStatement, code);

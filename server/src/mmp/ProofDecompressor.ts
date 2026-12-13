@@ -9,10 +9,10 @@ import { Diagnostic } from 'vscode-languageserver';
 import { MmParser, MmParserErrorCode } from '../mm/MmParser';
 import { MmToken } from '../grammar/MmLexer';
 
-export class ProofCompressor {
+export class ProofDecompressor {
     //#region DecompressProof
 
-    //#region getDecompressedInts
+    //#region getCompressedInts
     // static getCompressedString(statementContent: string[]): string {
     //     const ep = statementContent.lastIndexOf(')');
     //     let compressedString = "";
@@ -30,9 +30,9 @@ export class ProofCompressor {
 
     //#region DecompressProof
 
-    //#region getDecompressedInts
-    public static getDecompressedIntsFromString(compressedString: string): number[] {
-        const decompressedInts: number[] = [];
+    //#region getCompressedInts
+    public static getCompressedIntsFromString(compressedString: string): number[] {
+        const compressedInts: number[] = [];
         const charCodeA: number = 'A'.charCodeAt(0);
         const charCodeT: number = 'T'.charCodeAt(0);
         let numStart = 0;
@@ -47,22 +47,22 @@ export class ProofCompressor {
                 val += 4 * Math.pow(5, (numNext - i)) * (curChCode - charCodeT);
             }
             val += compressedString.charCodeAt(numNext++) - charCodeA + 1;
-            decompressedInts.push(val);
+            compressedInts.push(val);
             if (compressedString.length > numNext && compressedString[numNext] == 'Z') {
                 numNext++;
-                decompressedInts.push(0);
+                compressedInts.push(0);
             }
             numStart = numNext;
         }
-        return decompressedInts;
+        return compressedInts;
     }
-    private getDecompressedInts(provableStatement: ProvableStatement): number[] {
-        // const compressedString = ProofCompressor.getCompressedString(provableStatement.Content);
+    private getCompressedInts(provableStatement: ProvableStatement): number[] {
+        // const compressedString = ProofDecompressor.getCompressedString(provableStatement.Content);
         const compressedString = provableStatement.compressedProofString;
-        const decompressedInts = ProofCompressor.getDecompressedIntsFromString(compressedString);
-        return decompressedInts;
+        const compressedInts = ProofDecompressor.getCompressedIntsFromString(compressedString);
+        return compressedInts;
     }
-    //#endregion getDecompressedInts
+    //#endregion getCompressedInts
 
     //#region getDecompressedProof
     private addDiagnosticForNotALabelForAssertion(provableStatement: ProvableStatement, labelIndex: number) {
@@ -88,21 +88,21 @@ Theorem ${provableStatement.Label} : '${labelToken.value}' is not the label of a
 
     // adds the labels of the mandatory hyps ad the beginning of the proof labels
     getDecompressedProof(provableStatement: ProvableStatement,
-        decompressed_ints: number[], labelToStatementMap: Map<string, LabeledStatement>): Statement[] {
+        compressedInts: number[], labelToStatementMap: Map<string, LabeledStatement>): Statement[] {
         const frame = <Frame>provableStatement.frame;
         const fHypCount = frame.fHyps.length;
         const eHypCount = frame.eHyps.length;
         const proofLabels = provableStatement.CompressedProofLabels;
         const labelCount = proofLabels.length;
-        // const zCount = decompressed_ints.reduce(
+        // const zCount = compressedInts.reduce(
         //     (previousValue, currentValue) => previousValue += (currentValue === 0 ? 1 : 0) )
-        const zCount = decompressed_ints.filter(i => i === 0).length;
+        const zCount = compressedInts.filter(i => i === 0).length;
         const decompressedProof: Statement[] = [];
         let statement: Statement | undefined;
         let h = 0;
-        while (!this.failed && h < decompressed_ints.length) {
-            // decompressed_ints.forEach(j => {
-            const j = decompressed_ints[h];
+        while (!this.failed && h < compressedInts.length) {
+            // compressedInts.forEach(j => {
+            const j = compressedInts[h];
             let i = j;
             if (i === 0) {
                 statement = new ZIStatement();
@@ -156,10 +156,10 @@ Theorem ${provableStatement.Label} : '${labelToken.value}' is not the label of a
     DecompressProof(provableStatement: ProvableStatement,
         labelToStatementMap: Map<string, LabeledStatement>): Statement[] {
         this.failed = false;
-        const decompressed_ints: number[] =
-            this.getDecompressedInts(provableStatement);
+        const compressedInts: number[] =
+            this.getCompressedInts(provableStatement);
         const decompressedProof: Statement[] =
-            this.getDecompressedProof(provableStatement, decompressed_ints, labelToStatementMap);
+            this.getDecompressedProof(provableStatement, compressedInts, labelToStatementMap);
         return decompressedProof;
     }
     //#endregion DecompressProof

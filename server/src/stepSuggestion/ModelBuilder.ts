@@ -7,7 +7,7 @@ import { LabeledStatement } from "../mm/LabeledStatement";
 import { AssertionStatement } from "../mm/AssertionStatement";
 import * as fs from 'fs';
 import { Verifier } from '../mm/Verifier';
-import { ProofCompressor } from '../mmp/ProofCompressor';
+import { ProofDecompressor } from '../mmp/ProofDecompressor';
 import { GrammarManager } from '../grammar/GrammarManager';
 import { Connection } from 'vscode-languageserver';
 import { IFormulaClassifier } from './IFormulaClassifier';
@@ -210,8 +210,8 @@ export class ModelBuilder extends EventEmitter {
 
 	private addSingleProofToModel(provableStatement: ProvableStatement) {
 		if (!provableStatement.isUnproven) {
-			const proofCompressor: ProofCompressor = new ProofCompressor([]);
-			const proof: Statement[] = proofCompressor.DecompressProof(provableStatement, this._mmParser!.labelToStatementMap);
+			const proofDecompressor: ProofDecompressor = new ProofDecompressor([]);
+			const proof: Statement[] = proofDecompressor.DecompressProof(provableStatement, this._mmParser!.labelToStatementMap);
 			this.addDecompressedProofToModel(proof);
 		}
 	}
