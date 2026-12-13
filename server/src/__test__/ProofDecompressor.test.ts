@@ -1,3 +1,4 @@
+import { expect, test } from '@jest/globals';
 import { BlockStatement } from "../mm/BlockStatement";
 import { Frame } from "../mm/Frame";
 import { ProofDecompressor } from "../mmp/ProofDecompressor";
